@@ -1,0 +1,927 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="8dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="RC 调参"
+            android:textColor="@color/accent"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ESP32-S3 · WebSocket"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <EditText
+            android:id="@+id/host"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_edit"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:inputType="text"
+            android:textSize="14sp"
+            android:text="192.168.4.1" />
+        <EditText
+            android:id="@+id/port"
+            android:layout_width="76dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_edit"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:inputType="number"
+            android:textSize="14sp"
+            android:text="80" />
+        <Button
+            android:id="@+id/btnDiscover"
+            style="@style/BtnBase"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginLeft="6dp"
+            android:text="探测" />
+        <Button
+            android:id="@+id/btnConnect"
+            style="@style/BtnBase"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/btn_accent"
+            android:textColor="@color/bg"
+            android:textStyle="bold"
+            android:text="连接" />
+        <TextView
+            android:id="@+id/connStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:text="未连接" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+        <Button
+            android:id="@+id/tabParams"
+            style="@style/BtnBase"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:text="调参" />
+        <Button
+            android:id="@+id/tabMonitor"
+            style="@style/BtnBase"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="监控" />
+        <Button
+            android:id="@+id/tabControl"
+            style="@style/BtnBase"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="遥控" />
+        <Button
+            android:id="@+id/tabMap"
+            style="@style/BtnBase"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:text="地图" />
+    </LinearLayout>
+
+    <ViewFlipper
+        android:id="@+id/flipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <Button
+                    android:id="@+id/btnRefresh"
+                    style="@style/BtnBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="读取参数" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp">
+                    <Button
+                        android:id="@+id/btnPreset1"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:textSize="12sp"
+                        android:text="预设1" />
+                    <Button
+                        android:id="@+id/btnPreset2"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:textSize="12sp"
+                        android:text="预设2" />
+                    <Button
+                        android:id="@+id/btnPreset3"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:textSize="12sp"
+                        android:text="预设3" />
+                    <Button
+                        android:id="@+id/btnExport"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:textSize="12sp"
+                        android:text="导出" />
+                    <Button
+                        android:id="@+id/btnImport"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:textSize="12sp"
+                        android:text="导入" />
+                </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="预设：点击选保存/加载/删除；导出=复制到剪贴板，导入=从剪贴板粘贴应用到车"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:paddingTop="2dp" />
+                <LinearLayout
+                    android:id="@+id/paramList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp" />
+                <LinearLayout
+                    style="@style/Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="8dp">
+                    <TextView style="@style/Tele"
+                        android:text="WiFi 联网（热点常开，可同时连路由器）"
+                        android:textStyle="bold" />
+                    <EditText
+                        android:id="@+id/wifiSsid"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_edit"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:inputType="text"
+                        android:textSize="14sp"
+                        android:hint="路由器 WiFi 名称" />
+                    <EditText
+                        android:id="@+id/wifiPass"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_edit"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:inputType="textPassword"
+                        android:textSize="14sp"
+                        android:hint="WiFi 密码" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="6dp">
+                        <Button
+                            android:id="@+id/btnWifiMode"
+                            style="@style/BtnBase"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="模式:仅热点" />
+                        <Button
+                            android:id="@+id/btnWifiSave"
+                            style="@style/BtnBase"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/btn_accent"
+                            android:textColor="@color/bg"
+                            android:textStyle="bold"
+                            android:text="保存并应用" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tWifi" style="@style/Tele"
+                        android:layout_marginTop="6dp"
+                        android:text="状态: 未知（点击刷新）" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none">
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tMode" style="@style/Tele"
+                    android:textColor="@color/accent" android:textStyle="bold" />
+                <TextView android:id="@+id/tPos" style="@style/Tele" />
+                <TextView android:id="@+id/tHeading" style="@style/Tele" />
+                <TextView android:id="@+id/tSpeed" style="@style/Tele" />
+                <TextView android:id="@+id/tPwm" style="@style/Tele" />
+                <TextView android:id="@+id/tGps" style="@style/Tele" />
+                <TextView android:id="@+id/tBatt" style="@style/Tele" />
+                <TextView android:id="@+id/tEsc" style="@style/Tele" />
+                <TextView android:id="@+id/tSafety" style="@style/Tele" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="@color/divider" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="转向辅助 / AS5600 / SGPM61"
+                    android:textColor="@color/accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/tvAssistMon" style="@style/Tele"
+                    android:text="辅助: --" />
+                <TextView android:id="@+id/tvSteerCal" style="@style/Tele"
+                    android:text="标定: --" />
+                <TextView android:id="@+id/tvImuStatus" style="@style/Tele"
+                    android:text="IMU: --" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp">
+                    <Button
+                        android:id="@+id/btnSteerCalStart"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="进标定"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnSteerCalCenter"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="中位"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnSteerCalLeft"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="左限"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnSteerCalRight"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="右限"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp">
+                    <Button
+                        android:id="@+id/btnSteerCalSave"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="保存标定"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnSteerCalCancel"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="取消"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnSteerCalClear"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="清除标定"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp">
+                    <Button
+                        android:id="@+id/btnImuProbe"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="IMU探测"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnImuCapture"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="IMU抓包"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/btnImuCal"
+                        style="@style/BtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_weight="1"
+                        android:text="IMU零偏"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="6dp">
+                    <Button
+                        android:id="@+id/btnBle"
+                        style="@style/BtnBase"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="电调蓝牙: 开" />
+                    <TextView
+                        android:id="@+id/tBleState"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:text="蓝牙: 查询中…（点击刷新）" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="6dp">
+                    <Button
+                        android:id="@+id/btnRecord"
+                        style="@style/BtnBase"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="记录行程" />
+                    <TextView
+                        android:id="@+id/tTrip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:text="行程: 未记录（CSV存本机，地图页可回放）" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="6dp">
+                    <Button
+                        android:id="@+id/btnMagCal"
+                        style="@style/BtnBase"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="磁力校准" />
+                    <ProgressBar
+                        android:id="@+id/pbMagCal"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:max="100" />
+                    <TextView
+                        android:id="@+id/tvMagCal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:text="待机" />
+                </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="点击后水平旋转车/板 ≥360°，进度满自动完成并保存"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:paddingTop="2dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="6dp">
+                    <Button
+                        android:id="@+id/btnArm"
+                        style="@style/BtnBase"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="解锁" />
+                    <TextView
+                        android:id="@+id/tvPx4State"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:text="PX4: 未连接" />
+                </LinearLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="@color/divider" />
+                <TextView
+                    android:id="@+id/logView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="8dp">
+                <Button
+                    android:id="@+id/btnArmCtl"
+                    style="@style/BtnBase"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="解锁" />
+                <TextView
+                    android:id="@+id/tvPx4StateCtl"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="PX4: 未连接" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tvEscCtl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:text="电调: --" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="6dp">
+                <TextView
+                    android:id="@+id/tvThrScale"
+                    android:layout_width="96dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="油门比例 100%" />
+                <SeekBar
+                    android:id="@+id/sbThrScale"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:max="70"
+                    android:progress="70" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="6dp">
+                <TextView
+                    android:id="@+id/tvThrLimit"
+                    android:layout_width="96dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="油门上限 110µs" />
+                <SeekBar
+                    android:id="@+id/sbThrLimit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:max="25"
+                    android:progress="6" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="6dp">
+                <Button
+                    android:id="@+id/btnPhoneTakeover"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="手机接管:关" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_marginLeft="8dp"
+                    android:text="开：屏蔽物理遥控，仅认手机摇杆；关：物理遥控优先"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="6dp">
+                <Button
+                    android:id="@+id/btnAssist"
+                    style="@style/BtnBase"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="直线辅助:开" />
+                <TextView
+                    android:id="@+id/tvAssistCtl"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:text="辅助: --"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+            <FrameLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+                <com.rccar.tuner.JoystickView
+                    android:id="@+id/joystick"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+                <FrameLayout
+                    style="@style/Card"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp">
+                    <com.rccar.tuner.JoystickView
+                        android:id="@+id/joyGimbal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|center_horizontal"
+                        android:paddingTop="4dp"
+                        android:text="云台(松手保持)"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp" />
+                </FrameLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="140dp"
+                    android:layout_marginLeft="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <Button
+                        android:id="@+id/btnLightF"
+                        style="@style/BtnBase"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:text="前灯:关" />
+                    <Button
+                        android:id="@+id/btnLightR"
+                        style="@style/BtnBase"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_weight="1"
+                        android:text="后灯:关" />
+                    <Button
+                        android:id="@+id/btnGimbalCenter"
+                        style="@style/BtnBase"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_weight="1"
+                        android:text="云台回中" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+                <Button
+                    android:id="@+id/btnRth"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_warning"
+                    android:textColor="@color/warning"
+                    android:text="一键返航" />
+                <Button
+                    android:id="@+id/btnStop"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:background="@drawable/btn_danger"
+                    android:textColor="@color/danger"
+                    android:text="停止" />
+                <EditText
+                    android:id="@+id/rectSize"
+                    android:layout_width="64dp"
+                    android:layout_height="48dp"
+                    android:layout_marginLeft="6dp"
+                    android:background="@drawable/bg_edit"
+                    android:paddingLeft="8dp"
+                    android:inputType="numberDecimal"
+                    android:textSize="14sp"
+                    android:text="10" />
+                <Button
+                    android:id="@+id/btnRect"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:text="矩形试跑" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp">
+                <Button
+                    android:id="@+id/btnFollowMe"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="跟随:关" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_marginLeft="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="跟随：车开到离你约2m停住，你走它走（需定位权限，距离可在参数页调）" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="8dp"
+                android:text="一键玩法（无需GPS，按车型几何计算；未手机接管时遥控打杆即夺权）"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
+                <Button
+                    android:id="@+id/btnTrickUturn"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:textSize="12sp"
+                    android:text="掉头" />
+                <Button
+                    android:id="@+id/btnTrickWiggle"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:textSize="12sp"
+                    android:text="扭一扭" />
+                <Button
+                    android:id="@+id/btnTrickRock"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:textSize="12sp"
+                    android:text="前前后后" />
+                <Button
+                    android:id="@+id/btnTrickDonut"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:textSize="12sp"
+                    android:text="画圈" />
+                <Button
+                    android:id="@+id/btnTrickStop"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:background="@drawable/btn_danger"
+                    android:textColor="@color/danger"
+                    android:textSize="12sp"
+                    android:text="停" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.amap.api.maps.MapView
+                android:id="@+id/mapView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+            <TextView
+                android:id="@+id/mapHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="点击地图添加航点"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btnLocate"
+                style="@style/BtnBase"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="8dp"
+                android:background="@drawable/btn_accent"
+                android:textColor="@color/bg"
+                android:textSize="12sp"
+                android:text="当前位置" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="horizontal"
+                android:padding="8dp">
+                <Button
+                    android:id="@+id/btnUndo"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="撤销" />
+                <Button
+                    android:id="@+id/btnClear"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:background="@drawable/btn_danger"
+                    android:textColor="@color/danger"
+                    android:text="清空" />
+                <Button
+                    android:id="@+id/btnFollow"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:text="跟车:关" />
+                <Button
+                    android:id="@+id/btnTrip"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:text="轨迹" />
+                <Button
+                    android:id="@+id/btnUpload"
+                    style="@style/BtnBase"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1.4"
+                    android:layout_marginLeft="6dp"
+                    android:background="@drawable/btn_accent"
+                    android:textColor="@color/bg"
+                    android:textStyle="bold"
+                    android:text="上传并启动" />
+            </LinearLayout>
+        </FrameLayout>
+    </ViewFlipper>
+</LinearLayout>

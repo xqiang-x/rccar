@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 信号弧 -->
+    <path
+        android:pathData="M42,25 Q54,15 66,25"
+        android:strokeColor="#34D399"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M47,29.5 Q54,23.5 61,29.5"
+        android:strokeColor="#34D399"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- 车轮 -->
+    <path android:pathData="M29,38 h6 v10 h-6 z" android:fillColor="#94A3B8" />
+    <path android:pathData="M73,38 h6 v10 h-6 z" android:fillColor="#94A3B8" />
+    <path android:pathData="M29,62 h6 v10 h-6 z" android:fillColor="#94A3B8" />
+    <path android:pathData="M73,62 h6 v10 h-6 z" android:fillColor="#94A3B8" />
+    <!-- 车身（俯视） -->
+    <path
+        android:pathData="M40,34 L68,34 Q72,34 72,38 L72,72 Q72,76 68,76 L40,76 Q36,76 36,72 L36,38 Q36,34 40,34 Z"
+        android:fillColor="#1A34D399"
+        android:strokeColor="#34D399"
+        android:strokeWidth="3" />
+    <!-- 风挡与车尾线 -->
+    <path
+        android:pathData="M42,46 L66,46"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M42,66 L66,66"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- 中心点 -->
+    <path android:pathData="M54,56 m-3,0 a3,3 0 1,1 6,0 a3,3 0 1,1 -6,0" android:fillColor="#34D399" />
+</vector>

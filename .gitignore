@@ -1,0 +1,24 @@
+# PlatformIO / native build outputs
+.pio/
+build_linux/
+sim_out/
+tmp/
+*.apk
+
+# Android build outputs
+android/app/build/
+android/.gradle/
+android/build/
+local.properties
+
+# Android signing material (never commit)
+android/*.keystore
+android/*.jks
+
+# IDE / tooling
+.qoder/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
